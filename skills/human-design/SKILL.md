@@ -51,6 +51,7 @@ brief and then moved by the subject and away from the owner's other projects.
 | --- | --- | --- | --- |
 | "Design / build a landing page, site, screen, app, dashboard, store" | Workflow A | `identity.md`, the surface reference, `states-motion.md` | all scripts, in Workflow A's order |
 | "This looks like AI", "generic", "AI slop", "make it feel designed", a redesign | Workflow B | `slop.md`, `identity.md`, `critique.md` | `slop_check.py`, `fingerprint.py`, `render_check.py` |
+| "Polish this", "clean it up", "it's nearly there" | Workflow B, polish (step 3) | `critique.md`, the surface reference | `slop_check.py`, `render_check.py` |
 | "All my projects look the same" | Workflow B, starting from `fingerprint.py --compare` | `identity.md` section 6 | `fingerprint.py --compare A B`, `--save`, `--against` |
 | A new screen or component in a project that has DESIGN.md | Workflow C | `DESIGN.md`, the surface reference | `slop_check.py --identity`, `render_check.py` |
 | "Implement this design", tokens, theme, Tailwind, a component kit | Workflow D | `handoff.md`, `platform-web.md` | `tokens.py`, `render_check.py` on the dev server |
@@ -62,6 +63,8 @@ brief and then moved by the subject and away from the owner's other projects.
 | "Learn from this site's animation", "I like how it moves" | Study motion | `scroll-motion.md` section 5b | the browser: stylesheets, scripts, timed frames |
 | Photos, images, art for a page, "find pictures" | Imagery | `imagery.md` | `slop_check.py` (image tells) |
 | Headlines, button labels, empty states, errors | Copy | `copy.md` | `slop_check.py` (copy) |
+| Arabic, Hebrew, Persian, Urdu; Chinese, Japanese, Korean; any multilingual product | Writing systems | `writing-systems.md`, then the surface reference | `render_check.py` (fonts loaded) |
+| A before and after video, "show the change" | Showing the change | `critique.md` section 4 | |
 | iOS, Android, SwiftUI, Compose, React Native, Flutter | Mobile | `mobile.md` | `slop_check.py --surface mobile`, `tokens.py --swift --kotlin` |
 | macOS, Windows, Electron, Tauri | Desktop | `desktop-app.md` | `slop_check.py --surface desktop` |
 | Product page, cart, checkout, Shopify, WooCommerce | Store | `store.md` | `slop_check.py --surface store` |
@@ -88,9 +91,21 @@ Surface references: `marketing.md`, `web-app.md`, `desktop-app.md`, `mobile.md`,
 
 1. Measure first: `slop_check.py` on the source, `fingerprint.py` (and `--compare` with sibling projects), `render_check.py --squint` on the main screens. Read the screenshots.
 2. Say what you found in plain words: which default look it matches, the strong tells, what is lifeless even without tells, and what already works and should stay.
-3. Run the brief and world study (`identity.md`). A redesign that only swaps the font and the accent lands on the next default.
-4. Change in this order, re-rendering between steps: typeface and scale; ground and neutrals; the palette (rank it with `palette.py` for the category, give each colour a job, say where each appears); layout concept (alignment, asymmetry, unequal space, fewer boxes); content (real words, real images, delete what says nothing); states and motion; the signature.
-5. Record the identity, generate tokens, replace literals with tokens, then finish as in Workflow A, steps 9 to 11. Show before and after screenshots side by side.
+3. **Decide how much to change**, from what step 1 measured, before planning anything:
+   - **Redesign**: strong tells across several of type, colour, copy and layout, or a default look at 75% or more. Run steps 4 to 6.
+   - **Polish**: an interface that is mostly designed, with a few tells left. Keep its identity (type, palette, layout, signature) and fix only what step 1 found, in the order of step 5. Bigger ideas (a missing moment, a better hero) go into the report as suggestions, not changes.
+   - **Nothing to fix**: say so plainly and suggest two or three refinements with exact values; apply them only if the owner agrees. Never change a good screen just to make it different.
+4. Run the brief and world study (`identity.md`). A redesign that only swaps the font and the accent lands on the next default.
+5. Change in this order, re-rendering between steps, and finish each step across the whole screen before the next:
+   1. **The words**: real copy, and delete what says nothing. A headline's length decides its size and where it sits, so copy settles before type and layout.
+   2. **Spacing**: one scale, equal things equal, less space inside a group than between groups.
+   3. **Typeface and scale.**
+   4. **Ground and neutrals, then the palette** (rank it with `palette.py` for the category, give each colour a job, say where each appears; quiet chrome, rich moments: `color.md` section 2).
+   5. **Layout concept**: alignment, asymmetry, unequal space, fewer boxes.
+   6. **Details**: radii, icons, number formats, focus and hover.
+   7. **Pictures, states and motion**, last, because they must fit a screen that already works without them.
+   8. **The signature.**
+6. Record the identity, generate tokens, replace literals with tokens, then finish as in Workflow A, steps 9 to 11. Show before and after screenshots side by side; for a piece to share, record the change (`critique.md` section 4).
 
 ## Workflow C: more screens in an existing identity
 
@@ -137,8 +152,9 @@ python3 scripts/contrast_check.py <fg> <bg> [--size 14] [--weight 400] [--fix] |
 - `references/states-motion.md`: six control states, five data states, optimistic actions, motion tokens and rules
 - `references/scroll-motion.md`: scroll motion on marketing pages that costs no speed or SEO: five guarantees, choreography, CSS recipes, checking
 - `references/imagery.md`: real photographs before drawn art; free libraries and their licences, finding, serving and crediting
-- `references/copy.md`: interface and marketing words, shapes to avoid, honest proof
-- `references/critique.md`: the look-and-fix loop and its questions
+- `references/copy.md`: interface and marketing words, shapes to avoid, honest proof, numbers that name their comparison
+- `references/writing-systems.md`: right-to-left scripts (Arabic, Hebrew, Persian, Urdu) and Chinese, Japanese and Korean: direction, mixed text, digits, faces, line height, line breaking, punctuation
+- `references/critique.md`: the look-and-fix loop and its questions, reporting, recording the change as a short video
 - `references/marketing.md`, `web-app.md`, `desktop-app.md`, `mobile.md`, `store.md`: each surface's conventions, research and usual generated failures
 - `references/platform-web.md`: CSS and HTML capabilities with support status, November 2026
 - `references/handoff.md`: tokens into frameworks and native code, verifying the build
@@ -193,5 +209,7 @@ inference from platform guidelines; it has no published false-positive rates.
 - A landing page may move as it scrolls, if the first paint is complete and nothing hides from a crawler. A picture of the real thing beats a drawing of it.
 - For software, let the product perform: a demo that does the real job in the real order explains more than any scroll effect. A hero that comes alive after load costs the first screen nothing, but what moves is derived from each brand and recorded with its reason; when nothing true moves, keep the hero still.
 - Screenshots cannot judge motion. Read the timings from the page and capture frames over time.
+- Decide how much to change before changing anything. A screen that is nearly there gets a polish, not a new identity.
+- Chrome stays quiet; the richness goes into one or two moments of content.
 - Colour is chosen as a set: a combination that fits the category, a lead colour, a job for every other colour, moved by the subject. One accent on grey is a default too.
 - Careful and plain is a house style too. Check what is taken before choosing, and give restraint some warmth.

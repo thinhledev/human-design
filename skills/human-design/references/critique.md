@@ -93,3 +93,21 @@ widths and modes, which scripts), what was fixed between rounds, what is still
 imperfect or not checked (for example "not tested in Safari", "photography is
 placeholder"), and where the screenshots are. Do not claim it "looks great";
 say what you verified.
+
+## 4. Showing the change: a before and after video
+
+Side-by-side screenshots prove a redesign; a short video of the screen
+changing into itself is what people share. The format (one page that morphs
+step by step, with red markup on the problems) comes from unslop's story
+video (`sources.md` section 4); this is how to make one with this skill's
+own tools. It costs extra time, so make it only when the owner wants a piece
+to post, a listing or a case study.
+
+- **One page, never two pictures.** Copy the original screen into one standalone file and keep its styles as step 0. Each later step only adds a class to the root (`.s1`, `.s2`, …) whose rules change values, never structure, so the browser tweens padding, gaps, sizes, colours and radii in place. Classes accumulate: step 3 keeps the rules of steps 1 and 2.
+- **Three to five steps**, each a visible change, in the order of Workflow B step 5 (words, spacing, type, colour, details, pictures last).
+- **What cannot tween**: put gradients, glows and washes on their own layer and fade its opacity while the solid colour beneath changes; write pill radii as half the height (`23px`, not `9999px`) so the corner animates; crossfade two stacked spans for changed words or an icon that replaces an emoji, and use that sparingly (a handful per video), or it reads as a cut.
+- **A wave, not a flip.** Delay each element by its position (a few tens of milliseconds from the top left down), so each change runs across the screen.
+- **Markup first.** Outline the worst problems in red with short tags for a beat, show spacing measurements that count from the old value to the new one as the step runs, and outline changed corners with their radius. These are the frames people watch; place them on the clearest examples, five at most.
+- **Framing**: square, cropped close on where most changes (the headline and first cards, or a sidebar), about 10 seconds, 1440 wide page rendered at 2x. The page's own ground fills the frame; no device or window added around it.
+- **Recording**: drive the steps with a small script and capture frames with a headless browser, then encode with ffmpeg; or record the screen while the page runs. Playwright and ffmpeg are not part of this skill (its scripts use the Python standard library only): if they are missing, give the owner the one install command and ask before installing anything.
+- **Then look at it.** Pull three or four frames and open them before handing it over; the in-between states are the design. The shipped screen stays normal code, without the step classes.

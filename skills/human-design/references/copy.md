@@ -16,6 +16,8 @@ layout follows from what there is to say.
 - **Errors**: what went wrong, what state things are in now, what to do. "Could not delete the video. It is back in your library." No apology, no code without a sentence.
 - **Empty states**: what will be here, why it is empty, the one action that fills it.
 - **Numbers and proof are real or absent.** No invented user counts, star ratings, uptime figures, logos, testimonials or people. An honest gap is better. Fake reviews and fake social proof are illegal in the US (FTC rule 16 CFR 465, effective 21 Oct 2024) and the EU (UCPD Annex I, points 23b and 23c).
+- **A change names its comparison.** "+12% vs last month", "3 fewer than last week", "84, up from 79 on Monday", never a bare "+12%" or an arrow alone. Without the comparison the reader cannot tell good from bad.
+- **One number format per screen**: the same decimals, currency style, separators and date form everywhere, set in the user's locale, with tabular figures where numbers stack in a column. "$48,210" next to "$124,860.40" reads as two systems.
 - **Use the subject's own terms and units** as content: cone 6, SKU, bar 32, gate B14. One real detail does more than a paragraph of adjectives.
 - **Real punctuation**: curly quotes and apostrophes, en dashes for ranges (`typography.md`).
 
@@ -55,6 +57,7 @@ beats eight template ones.
 
 - The headline could not be used by a competitor unchanged.
 - No number, name, logo or quote without a source.
+- Every change says what it is compared to; one number format throughout.
 - Buttons name what happens; errors say what state things are in.
 - One voice, one case, one name per thing.
 - No stock vocabulary, template chrome or placeholder text (`slop_check.py`).

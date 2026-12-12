@@ -19,6 +19,8 @@ anything older than six months. Sources are written as site and path.
 No design, image, illustration, code or text from any third party is included
 in this skill.
 
+Ideas adapted from unslop (CC BY 4.0, Damir Sokolovsky, github.com/heydamir/unslop), rewritten in this skill's words, with credit where they appear: deciding how much to change before changing (redesign, polish, nothing), fixing copy before type and pictures and motion last (`SKILL.md` Workflow B), quiet chrome with rich moments (`color.md` section 2), changes that name their comparison (`copy.md`), dashboard chart and stat rules (`web-app.md` section 2), the right-to-left and CJK checklist (`writing-systems.md`), and the before and after video (`critique.md` section 4).
+
 ## 2. References studied (for taste calibration)
 
 Opened on 22 November 2026 at about 800px wide. Typefaces were read from
@@ -98,6 +100,7 @@ Rules for any project made with this skill:
 | Impeccable (Apache 2.0) | commands for critique and polish, context files, a 62-rule deterministic detector | by its author's account strongest on existing UI, not one-shot design; web only |
 | taste-skill (MIT) | deals a palette, font pairing and one of 11 hero layouts from bundled libraries; headless checker | company websites only; a finite deck can become a signature (inference) |
 | ui-ux-pro-max (MIT) | searches CSV databases for a per-industry design system | retrieves stock recipes |
+| unslop by Damir Sokolovsky (CC BY 4.0; github.com/heydamir/unslop, read 12 December 2026) | audits a screen for AI tells, sets a five-line direction, then fixes in nine ordered passes; a story video of the screen unslopping itself | no checker or renderer of its own beyond a page snapshot; fixed token tables and type families can become a house style (inference) |
 | Vercel web-design-guidelines | reviews files against interface rules | hygiene, not identity |
 | Emil Kowalski's skills (MIT) | animation craft; logs taste corrections | motion-centred |
 

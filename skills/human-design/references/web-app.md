@@ -19,6 +19,11 @@ sidebar layout, with a different pastel on each icon.
 - **State in form, not only numbers**: what needs attention is visible at a glance (a status label, a count on the nav item, the overdue rows first).
 - **One surface.** Use space and hairlines to separate regions; keep cards for objects the user picks up (a draggable task, a selectable plan).
 - **Charts with the care of type**: a title that states the finding, direct labels instead of a legend, a faint grid, real units, the last point emphasised, colours from the tokens. A chart is only worth its space when the shape matters.
+- **Charts have a hierarchy, like type.** One main chart is clearly the largest thing on the screen and drawn with the most care. Anything else that shows data is smaller and different in kind (a ranked list with thin bars, a short table), never a second chart of the same size beside it.
+- **One accent per chart.** The series or point that matters (this month, the plan you track) takes the accent; the rest sit in neutral steps. Several hues only when series must be told apart, and even then one leads.
+- **The chart type follows the data**: a trend is a line, a comparison is bars, a share is one stacked bar or a ranked list, a single goal is a progress bar.
+- **A stat is a number**: a label, the figure, and the change with what it is compared to (`copy.md`). No sparkline, mini bar or icon added to fill the tile. An object belongs only when it is the thing counted (a receipt beside revenue paid).
+- **Vary the widths.** Equal tiles side by side with the same content read as the template. Give the grid a rhythm: a few compact figures above one wide chart, or a wide chart beside a narrow list.
 - **Semantic colour is separate from the accent**: good, warning, bad mean something everywhere they appear, and never rely on colour alone.
 
 ## 3. Navigation and structure
@@ -84,6 +89,7 @@ the state sheet before the screens.
 
 - Each screen serves one named task; the answer the user came for is where the eye lands.
 - No tiles, charts or cards that nobody acts on.
+- One main chart, one accent in it; stats are numbers with their comparison; widths vary.
 - Real data, including the awkward rows, zero and many.
 - All states drawn; keyboard path works.
 - Passes `slop_check.py --surface app` and `render_check.py`; critiqued by eye.

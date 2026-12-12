@@ -60,7 +60,7 @@ Free to use, including for commercial work, and what you make with it is yours. 
 | Path | What |
 | --- | --- |
 | `skills/human-design/SKILL.md` | Operating rules, job router, four workflows, scripts, lessons |
-| `skills/human-design/references/` | Twenty references: identity, slop, typography, colour, colour combinations (and the generated catalogue), scroll motion, imagery, layout, states and motion, copy, critique, five surfaces, web platform, hand-off, sources; `references/data/` holds the combination library and the domain presets |
+| `skills/human-design/references/` | Twenty-one references: identity, slop, typography, writing systems (right to left and CJK), colour, colour combinations (and the generated catalogue), scroll motion, imagery, layout, states and motion, copy, critique, five surfaces, web platform, hand-off, sources; `references/data/` holds the combination library and the domain presets |
 | `skills/human-design/scripts/` | Six Python CLIs plus `design_lib.py` |
 | `skills/human-design/assets/` | `DESIGN.template.md`, a palette-board template, a state-sheet template and a directions template (structure only, no look) |
 | `.claude-plugin/`, `.codex-plugin/`, `.agents/`, `plugin.json` | Plugin and marketplace manifests |

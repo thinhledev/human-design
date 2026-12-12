@@ -51,6 +51,21 @@ Three rules the scripts check:
 - **No competing pair.** Two strong colours 60 to 110 degrees apart at similar chroma and lightness fight, because neither leads. Lightness difference is what most raises perceived harmony between two colours (research: Ou and Luo 2006, Color Research and Application 31(3)), so separate them by at least 0.15 in lightness, lower one's chroma, or move it to a neighbour or an opposite. Deliberately electric palettes (pop art, a festival) record `"palette-competing"`.
 - **Directions differ.** The three directions use three different harmonies (`fingerprint.py --compare directions/*.html` fails when two share one), so the owner chooses between real alternatives.
 
+**Quiet chrome, rich moments.** Where colour goes matters as much as which
+colours there are (practice; the framing is adapted from unslop, `sources.md`
+section 4). The chrome (navigation, buttons, grounds, borders, body text)
+takes the neutrals and the lead colour, and the lead colour stays rare: the
+primary action, the selection, the one figure that matters. Rich colour,
+several hues at once, real materials and images live inside one or two
+*moments* of content: what the product produces or shows (a chart where each
+hue is a series, a scored sentence, a photograph, a rendered object). Generated
+work does the reverse: tinted buttons, coloured borders, glowing labels, and
+content left grey. Check it by listing every place a saturated colour appears;
+each one is either inside a moment or carries a meaning (state, selection,
+action). Tools used for hours keep their surfaces near-neutral and put the
+subject's tint into the accent and the moments; a landing page may tint its
+surfaces further toward the subject.
+
 Chroma is not a risk to minimise. Rich colour is right for food, kids, sport,
 music and many consumer products; muted colour for tools used all day, health
 and finance. The domain preset says which range the category reads as fitting.
