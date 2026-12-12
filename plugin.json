@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "human-design",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Interfaces that look made by a person for the product, not generated: a design identity per project, colour that fits the business domain, every interaction state, real photographs, scroll motion that costs no speed or SEO, and Chrome renders that measure the result. Sites, web apps, desktop, iOS, Android and stores.",
   "author": {
     "name": "Thinh Le",

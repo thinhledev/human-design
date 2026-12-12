@@ -16,7 +16,7 @@ license: Free to use, no resale; see LICENSE
 compatibility: Scripts need Python 3.8+ (standard library only). render_check.py needs Chrome, Chromium or Edge and talks only to that local browser. No other network access.
 metadata:
   author: Thinh Le
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Human design
