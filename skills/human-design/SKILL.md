@@ -58,7 +58,8 @@ brief and then moved by the subject and away from the owner's other projects.
 | Fonts, pairing, type scale | Typography | `typography.md` | `tokens.py`, `render_check.py` (fonts loaded, characters per line) |
 | Palette, "the colours are dull / wrong / all the same", contrast, dark mode | Colour | `color.md`, `color-combinations.md` | `palette.py`, `tokens.py`, `contrast_check.py` |
 | "It feels static / dead", loading, empty and error states, animation | States and motion | `states-motion.md` | `slop_check.py` (dead interface) |
-| Scroll effects, "make the landing page wow", parallax, reveal on scroll | Scroll motion | `scroll-motion.md`, `marketing.md` | `render_check.py --motion`, `slop_check.py` |
+| Scroll effects, "make the landing page wow", parallax, reveal on scroll, an animated hero, a product demo that plays itself | Scroll motion | `scroll-motion.md` (3: living hero; 3b: the product performs), `marketing.md` | `render_check.py --motion`, `slop_check.py` |
+| "Learn from this site's animation", "I like how it moves" | Study motion | `scroll-motion.md` section 5b | the browser: stylesheets, scripts, timed frames |
 | Photos, images, art for a page, "find pictures" | Imagery | `imagery.md` | `slop_check.py` (image tells) |
 | Headlines, button labels, empty states, errors | Copy | `copy.md` | `slop_check.py` (copy) |
 | iOS, Android, SwiftUI, Compose, React Native, Flutter | Mobile | `mobile.md` | `slop_check.py --surface mobile`, `tokens.py --swift --kotlin` |
@@ -190,5 +191,7 @@ inference from platform guidelines; it has no published false-positive rates.
 - Nobody has looked at it until someone has opened the screenshot.
 - One signature. Everything else quiet.
 - A landing page may move as it scrolls, if the first paint is complete and nothing hides from a crawler. A picture of the real thing beats a drawing of it.
+- For software, let the product perform: a demo that does the real job in the real order explains more than any scroll effect. A hero that comes alive after load costs the first screen nothing, but what moves is derived from each brand and recorded with its reason; when nothing true moves, keep the hero still.
+- Screenshots cannot judge motion. Read the timings from the page and capture frames over time.
 - Colour is chosen as a set: a combination that fits the category, a lead colour, a job for every other colour, moved by the subject. One accent on grey is a default too.
 - Careful and plain is a house style too. Check what is taken before choosing, and give restraint some warmth.

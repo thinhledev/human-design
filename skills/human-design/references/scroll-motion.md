@@ -101,11 +101,211 @@ shows. Write the scene's text as normal HTML inside the stage.
 @keyframes settle { from { scale: 1.04; } }
 ```
 
+**A living hero: the hero's motion comes from this business.** A hero can
+open as a complete still and, once the page has loaded, gain one quiet piece of
+motion. What moves is never chosen from a menu of effects and never carried
+from one project to the next: it is derived from this brand's identity and
+recorded in DESIGN.md under Motion with its reason. Find it by asking, in
+this order, and stop at the first answer that is true and specific:
+
+1. **Is there a living detail in the subject's real world?** Something
+   photographable that moves and that only this business would show: the
+   thing in its name, the material it works with, the place it happens, the
+   moment its customer is waiting for. Write the candidate and the reason
+   ("the name is a river, so the hero is the river at dawn with the water
+   moving"). If the reason would fit a competitor, it is not a reason.
+2. **Can the product perform?** For software, the product doing its real job
+   in its own window (section 3b) usually beats any footage.
+3. **Can the identity itself move?** The brand mark drawing itself once, the
+   display type settling into its tracking, the ground colour warming like the
+   lighting in the subject's world, a diagram of the real process filling in.
+   It moves the identity's own elements, with the identity's easing.
+4. **None of these is true?** A still hero with a quiet settle on load (the
+   "Hero on load" recipe above), or no motion at all. A still that says
+   something beats motion that says nothing; never add stock clips, abstract
+   loops, particles or a borrowed creature to fill the gap.
+
+Whatever is chosen passes three tests before it is built: it shows something
+about this business; it would look wrong on a competitor's page; it still
+reads at a glance when frozen on its first frame.
+
+When the answer is footage (question 1), use the swap pattern: a still is
+the first paint, and a short silent loop of the same shot replaces it after
+the page has loaded.
+
+```html
+<div class="hero-scene">
+  <img class="hero-still" src="hero-1440.webp" srcset="hero-800.webp 800w, hero-1440.webp 1440w, hero-2000.webp 2000w"
+       sizes="100vw" width="1440" height="928" alt="[what the scene shows, in the subject's words]" fetchpriority="high">
+  <video class="hero-loop" data-hero-loop muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source data-src="hero-loop.webm" type="video/webm">
+    <source data-src="hero-loop.mp4" type="video/mp4">
+  </video>
+</div>
+```
+
+```css
+.hero-scene { position: relative; }
+.hero-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 900ms var(--ease-out); }
+.hero-loop.is-playing { opacity: 1; }
+```
+
+```js
+// inline, after the markup; no library
+const v = document.querySelector('[data-hero-loop]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+if (v && !navigator.connection?.saveData) {
+  let inView = true;
+  const sync = () => (still.matches || !inView || document.hidden) ? v.pause() : v.play().catch(() => {});
+  const load = () => {
+    if (v.dataset.loaded || still.matches) return;
+    v.dataset.loaded = '1';
+    v.querySelectorAll('source').forEach(s => (s.src = s.dataset.src));
+    v.load();
+    v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+    sync();
+  };
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }).observe(v);
+  still.addEventListener('change', () => { load(); sync(); });
+  document.addEventListener('visibilitychange', sync);
+  document.readyState === 'complete' ? load() : addEventListener('load', load, { once: true });
+}
+```
+
+The rules that make it cost nothing:
+
+- **The still is the LCP element**: eager (never `loading="lazy"`),
+  `fetchpriority="high"`, sized, with a real `alt`.
+- **The loop is the same frame as the still**, cut so its first frame matches
+  the photograph, so the swap is invisible apart from the motion starting.
+  Fade the video's opacity in only after its `playing` event.
+- **Nothing is fetched before `load`**: sources live in `data-src`,
+  `preload="none"`. Skip the video for reduced motion and Save-Data, pause it
+  when the hero leaves the screen or the tab is hidden.
+- **Small and silent**: muted, a seamless loop of 4 to 8 seconds, ideally
+  under about 1.5 MB as WebM (VP9 or AV1) with an MP4 fallback, encoded at the
+  width it is shown. `aria-hidden` because the still's `alt` already says what
+  the scene shows.
+- **Text stays legible over every frame**: check the headline's contrast
+  against the brightest and darkest frames, not only the still; keep the
+  moving part out of the headline's block, or let it pass behind it briefly.
+- **Where the footage comes from**: the owner's own shot, a free library with
+  video (Pexels and others, `imagery.md`) credited in DESIGN.md, or a
+  generated clip only when it is labelled as such to the owner and passes the
+  three tests above. A drawn or CSS-animated stand-in for a real creature or
+  object is still the `image-drawn-art` tell.
+- **Echo it once, if at all**: the closing call to action may reuse the hero's
+  still, which ties the page together without a second animation.
+
 **If a script is unavoidable** (a scene CSS cannot express): put the hidden
 start state under a class the script adds (`html.motion .x { ... }`), add the
 class from a tiny inline script, use IntersectionObserver or the library's
 trigger with `once` for entrances, mark listeners `{ passive: true }`, load the
 library with `defer`, and keep the no-script page complete.
+
+## 3b. The product performs: motion as a demonstration
+
+Learned from studying well-made product pages (motion read from their
+stylesheets, scripts and timed frames, section 5b; described in our own
+words). The strongest ones barely move the page: no scroll-linked parallax,
+no section fades, a still headline. The motion lives *inside the product
+windows*, which act out the product's real work, so the motion is the
+explanation rather than decoration. When the product is software, prefer this
+to any scroll scene. The beats, chapters and sample data always come from
+this product: its real actions, its real steps, its customer's world.
+
+**1. A timeline engine for the hero demo.** The hero window plays one
+realistic session as a script of beats, each with a kind and a duration.
+The kinds below suit a chat or agent product; for another product they are
+its own actions (a file uploading, a filter applied, a chart redrawing, an
+order moving to "shipped"). Timings that read well:
+
+| Beat | What the visitor sees | Timing |
+| --- | --- | --- |
+| user | the prompt types itself into the composer, then sends as a bubble | 260 ms + about 34 ms per character, held 380 ms, then 650 ms before the next beat |
+| step | a tool step appears with a shimmer on its label and a spinner, then turns into a tick | its own working time, then 220 ms |
+| approve | an approve button appears and presses itself (a 93% scale dip) | done after 1.3 s, next beat after 2.2 s |
+| answer, table, card | text, table rows or a result card rise in | about 900 ms each |
+
+Under the window, a numbered rail of the chapters (the product's own stages,
+named in its own words) fills as the clock passes each one and can be clicked to jump
+there. The conversation scrolls itself with `translate3d`, not
+`scrollTop`. At the end it fades for about half a second and starts again. The
+clock is `requestAnimationFrame`, capped at 64 ms a frame so a stalled tab
+does not skip beats, and it runs only while a quarter of the window is in
+view, the tab is visible and reduced motion is off. With reduced motion it
+jumps straight to a finished chapter: a complete, still screen.
+
+How to write your own (in your own code, for your own product):
+
+```js
+// beats come from the markup: <div class="beat" data-kind="user|step|approve|show" data-ms="1400" data-text="...">
+const beats = [...stage.querySelectorAll('.beat')];
+let t = 500; const plan = [];
+for (const b of beats) {
+  const k = b.dataset.kind, ms = +b.dataset.ms || 900;
+  if (k === 'user') { const dur = 260 + b.dataset.text.length * 34; plan.push([t, () => typeInto(b, dur)]); t += dur + 380;
+                      plan.push([t, () => b.classList.add('on')]); t += 650; }
+  else if (k === 'step') { plan.push([t, () => b.classList.add('on')]); t += ms; plan.push([t, () => b.classList.add('done')]); t += 220; }
+  else { plan.push([t, () => b.classList.add('on')]); t += ms; }
+}
+// a rAF clock advances `now`, runs every plan entry whose time has passed,
+// pauses when the stage leaves view (IntersectionObserver, threshold .25) or the tab hides,
+// and loops after `t + 1200` ms. Reduced motion: run every entry up to a chosen chapter at once, no clock.
+```
+
+Every beat is real HTML already in the page, in its finished state; the
+script only removes and re-adds `on` classes. A crawler, a screen reader and
+a visitor without JavaScript read the whole finished conversation.
+
+**2. Scenes that assemble in the order the work happens.** Below the hero,
+each product panel has a short choreography script: a list of `[selector,
+delay, stagger, kind]`. Rows of a results table rise in one after another,
+then a popover card with its own rows, then the check marks, then a fit-score
+bar grows. The order *is* the product's process. Four kinds of entrance,
+one easing (`cubic-bezier(0.22, 1, 0.36, 1)`, a long soft settle) for all:
+
+| Kind | Move | Duration |
+| --- | --- | --- |
+| rise | opacity 0 and 14 px down to rest | 650 ms |
+| line | opacity 0 and 6 px down (lines of text, table rows) | 500 ms |
+| card | opacity 0, 16 px right and 24 px down, scale 0.97 | 800 ms |
+| check | opacity 0, scale 0.72 | 420 ms |
+| meter | `scale` from 0 to 1 on the x axis, from the left | 650 ms |
+
+Staggers are short (65 to 150 ms between siblings), so a whole panel is built
+in about 1.5 seconds. Headings and copy blocks beside the panels get only the
+plain rise.
+
+The safety rules that make it free, worth copying as rules:
+
+- **Web Animations API with `fill: 'backwards'`.** The hidden state exists only
+  while the animation runs; the element's resting style is the finished, visible
+  one. If the script fails or never runs, everything is simply there. No CSS
+  class hides anything.
+- **Never animate what was already on screen.** The observer skips an element
+  whose *first* report says it is already in view, so the first screen and a
+  reload halfway down the page are complete immediately; only things scrolled
+  into view assemble.
+- **Once.** Each element is unobserved after it plays.
+- **Focus wins.** If focus is inside a panel, it does not animate; any
+  `focusin` finishes every running animation at once.
+- **Reduced motion and leaving the page cancel everything** (`change` on the
+  media query, `pagehide`).
+
+**3. Small, consistent micro-motion everywhere else.** Buttons and tabs
+change colour and `scale` in 150 ms `ease-out`; the menu icon morphs with a
+slight overshoot (`cubic-bezier(0.34, 1.56, 0.64, 1)`); dialogs enter at
+180 ms rising 8 px; a "live" dot in the voice section pulses a fading ring
+every 2 s; slideshows show a 5-second linear progress fill on the active
+step. All of it sits inside `prefers-reduced-motion: no-preference`.
+
+**What to take**: one easing for the whole page, motion that performs the
+product's real job in its real order, a pausable and seekable timeline for
+the hero, and entrances that can never leave anything hidden. **What to leave**:
+blur in entrances (`filter: blur()` on many rows is costly on weak phones;
+prefer opacity and translate) and a typing effect for anything but a prompt
+being written in a chat box (`dead-toy-motion` still applies to headlines).
 
 ## 4. Words that move
 
@@ -133,11 +333,40 @@ smooth-scroll libraries (`motion-scroll-hijack`), scroll handlers
 (`motion-scroll-handler`) and the same reveal everywhere
 (`dead-fade-up-everything`).
 
+## 5b. Studying motion on a reference page
+
+Screenshots flatten motion: a still of a page that moves well looks like any
+other page. When the owner points at a site for its motion, record it:
+
+1. **Read the motion the page declares.** In the browser, walk every
+   stylesheet (including rules nested in `@media` and CSS nesting) and list
+   `@keyframes`, every `animation`, `transition`, `animation-timeline` and
+   delay, and the set of easings. `document.getAnimations()` lists what runs
+   right now. This gives exact durations and curves, and shows whether motion
+   is scroll-linked (`animation-timeline`) or triggered.
+2. **Read the scripts that drive it.** Search inline and bundled scripts for
+   `IntersectionObserver`, `requestAnimationFrame`, `.animate(`, `matchMedia`
+   and `prefers-reduced-motion`. Note the triggers, the guards (reduced motion,
+   Save-Data, hidden tab, focus) and any choreography tables. Describe them in
+   your own words; never paste their code into a project.
+3. **Log the timeline.** A `MutationObserver` on the animated region that
+   records class and attribute changes with `performance.now()` for 30 to 60
+   seconds shows the sequence of beats and their spacing.
+4. **Capture frame bursts.** Scroll a section just into view and take frames at
+   0, 0.4 and 1.5 seconds; for a looping demo, frames every one to two seconds
+   through a full loop. For a video layer, note its source, size, length and
+   loading attributes. Where a screen recorder is available, record 10 seconds
+   of scrolling as well.
+5. **Write down the motion character**: what moves (the product, the picture,
+   the page), the easing, the distance, the stagger, what is never moved, and
+   what happens with reduced motion. That character, not the code, is what goes
+   into the new project's DESIGN.md under Motion.
+
 ## 6. Checklist
 
 - The scene is named in DESIGN.md under Motion with the subject it shows.
 - First screen complete at the first paint; the LCP element never fades in, and the LCP image is eager with `fetchpriority="high"`.
 - Every hidden start state is inside the reduced-motion and `@supports` guards (or the keyframe's `from`).
 - Only transform, opacity and small clip-paths move; no layout shift.
-- No script for motion, or a deferred one with a reason.
+- No script for motion, or a deferred one with a reason. A living hero loop loads only after `load`, never under reduced motion or Save-Data, and pauses off screen.
 - `render_check.py --motion` passes; the scroll frames were opened and judged.

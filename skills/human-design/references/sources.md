@@ -14,7 +14,7 @@ anything older than six months. Sources are written as site and path.
 - **Practice**: Butterick's Practical Typography (practicaltypography.com), Bringhurst as summarised at webtypography.net, Every Layout (every-layout.dev), Evil Martians on OKLCH, Ottosson on OKLab (bottosson.github.io/posts/oklab/).
 - **Platform status**: the web-features dataset (github.com/web-platform-dx/web-features).
 - **Studies of generated design**: Anthropic's frontend-design skill and blog post (github.com/anthropics/skills; claude.com/blog/improving-frontend-design-through-skills), Adrian Krebs's scan of Show HN pages (adriankrebs.ch/blog/design-slop/), Jenny Ouyang's count on 120 pages (buildtolaunch.substack.com), J. Carter Johnson's ranking (github.com/JCarterJohnson/vibecoded-design-tells).
-- **Observation of live work**: the references in section 2, opened in a browser and described in our own words.
+- **Observation of live work**: the references in section 2, opened in a browser and described in our own words. Where a page's motion was studied (December 2026), it was read from stylesheets, scripts and timed frame captures (`scroll-motion.md` section 5b) and is described as general methods, with no brand, asset or code carried over.
 
 No design, image, illustration, code or text from any third party is included
 in this skill.
